@@ -8,14 +8,24 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var showConfirmationDialog: Bool = false
+    
     var body: some View {
         VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Button("Akkauntdan chiqish") {
+                showConfirmationDialog = true
+            }
         }
-        .padding()
+        .confirmationDialog(
+            "Harakatni tasdiqlash",
+            isPresented: $showConfirmationDialog,
+            titleVisibility: .visible) {
+                Button("Chiqish", role: .destructive) {
+                    
+                }
+            } message: {
+                Text("Hisobingizdan chiqishni xohlaysizmi?")
+            }
     }
 }
 
